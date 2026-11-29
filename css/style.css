@@ -8,14 +8,13 @@ h1,h2,h3,h4{font-weight:700;margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid #7fb2ff;outline-offset:3px}
 .nebula{position:fixed;inset:0;z-index:-3;background:radial-gradient(60% 40% at 15% 10%,#0b1d4a77,transparent),radial-gradient(50% 40% at 85% 90%,#0a2a5a55,transparent)}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;animation:tw 6s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.6}}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
 .comet{position:fixed;top:0;left:0;width:150px;height:2px;z-index:-1;border-radius:2px;background:linear-gradient(90deg,transparent,#8fc0ff,#fff);opacity:0;will-change:transform,opacity;animation:comet 1.8s linear forwards}
 @keyframes comet{0%{opacity:0;transform:translate3d(var(--x),var(--y),0) rotate(30deg)}12%{opacity:1}100%{opacity:0;transform:translate3d(calc(var(--x) + 760px),calc(var(--y) + 439px),0) rotate(30deg)}}
 .glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid rgba(255,255,255,.13);border-radius:28px;box-shadow:inset 0 1px 1px rgba(255,255,255,.32),inset 0 -10px 18px rgba(255,255,255,.03),0 12px 40px rgba(0,0,0,.45)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 55% at 20% 0,rgba(255,255,255,.16),transparent 55%)}
-#loader{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 50% at 50% 30%,#0a1b40,#02040a);transition:opacity 1.2s ease,transform 1.2s ease,filter 1.2s ease}
-#loader.out{opacity:0;transform:scale(1.12);filter:blur(20px);pointer-events:none}
+#loader{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 50% at 50% 30%,#0a1b40,#02040a);transition:opacity 1.2s ease,transform 1.2s ease;will-change:opacity,transform}
+#loader.out{opacity:0;transform:scale(1.12);pointer-events:none}
 #fx{position:absolute;inset:0;width:100%;height:100%}
 .lmeta,.lbar{position:absolute;left:0;right:0;margin:auto;width:min(78vw,440px)}
 .lmeta{top:66%;display:flex;justify-content:space-between;font:500 1.05rem ui-monospace,monospace;letter-spacing:.08em}
@@ -106,3 +105,17 @@ hr{border-color:rgba(255,255,255,.14);opacity:1;margin:1.6rem 0}
 .btnb.in:hover,.btng.in:hover,.proj.in:hover{transform:translate3d(0,-4px,0);transition-delay:0s;transition-duration:.4s}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}[data-a]{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.comet{display:none}}
 @media(min-width:992px){.hero{padding-top:90px}.gallery{padding-inline:32vw}}
+
+.avatar,.slide img{backface-visibility:hidden}
+@media (pointer:coarse),(max-width:991px){
+ .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,rgba(30,42,72,.72),rgba(10,16,32,.8));box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 6px 18px rgba(0,0,0,.35)}
+ .tabs.glass,.btng.glass{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04))}
+ [data-a]{will-change:auto}
+ #techgrid{will-change:auto}
+ .slide img{box-shadow:0 8px 20px rgba(0,0,0,.5)}
+}
+#portfolio .galhead{display:block;text-align:center;margin:clamp(80px,14vw,140px) auto 0;padding:0 16px}
+#portfolio .galhead .sub2{margin:0 0 .6rem;font-size:clamp(1.6rem,5vw,2.2rem)}
+#portfolio .galhead p{margin:0;font-size:clamp(.95rem,3.2vw,1.1rem)}
+#portfolio .gallery{margin-top:0;padding-top:clamp(40px,8vw,70px);padding-bottom:50px}
+#portfolio .cap{margin:14px 0 0;text-align:center;color:#aab4c8;font-size:.95rem}
