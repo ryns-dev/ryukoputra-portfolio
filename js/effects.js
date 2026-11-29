@@ -27,7 +27,7 @@ export function tabs(){
    if(on){const els=p.querySelectorAll('[data-a]');els.forEach(e=>e.classList.remove('in'));void p.offsetWidth;requestAnimationFrame(()=>els.forEach(e=>e.classList.add('in')))}})}));
 }
 export function techZoom(RM){
- const g=document.getElementById('techgrid');if(RM)return;let t=0;
+ const g=document.getElementById('techgrid');if(RM||matchMedia('(pointer:coarse)').matches)return;let t=0;
  addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const r=g.getBoundingClientRect();if(!r.height)return;
   const p=Math.max(0,1-Math.abs((r.top+r.height/2)/innerHeight-.5)*1.4);g.style.transform=`scale(${.96+p*.06})`})},{passive:true});
 }
